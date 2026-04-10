@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Aurèle — Restaurant Gastronomique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #D4BA8A;
+      --gold-dark: #A8853C;
+      --bg-dark: #0A0A0A;
+      --bg-section: #111111;
+      --bg-card: #1A1A1A;
+      --text-light: #F5F0EB;
+      --text-muted: #8A8279;
+      --text-subtle: #5A5550;
+      --serif: 'Cormorant Garamond', 'Georgia', serif;
+      --sans: 'Montserrat', 'Helvetica Neue', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--serif);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, padding 0.4s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 3rem;
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 40%, rgba(10,10,10,0.7) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.12); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 2rem;
+    }
+
+    .hero-overline {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .hero-scroll span {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1.1rem 3rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      color: var(--bg-dark);
+    }
+
+    .btn:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-filled {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .btn-filled::before {
+      background: var(--gold-light);
+    }
+
+    .btn-filled:hover {
+      color: var(--bg-dark);
+    }
+
+    /* ── Intro / Philosophy ── */
+    .intro {
+      padding: 10rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-overline {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .section-overline::before,
+    .section-overline::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold-dark);
+    }
+
+    .intro-text {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    .intro-text em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .intro-signature {
+      margin-top: 3rem;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text-subtle);
+    }
+
+    /* ── Menu Preview ── */
+    .menu-section {
+      background: var(--bg-section);
+      padding: 8rem 2rem;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 6rem;
+    }
+
+    .menu-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-top: 1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .dish-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+
+    .dish-image {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s ease;
+    }
+
+    .dish-card:hover .dish-image {
+      transform: scale(1.08);
+    }
+
+    .dish-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 10, 0.95) 0%,
+        rgba(10, 10, 10, 0.4) 40%,
+        rgba(10, 10, 10, 0.1) 100%
+      );
+      transition: background 0.5s ease;
+    }
+
+    .dish-card:hover .dish-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 10, 0.98) 0%,
+        rgba(10, 10, 10, 0.5) 50%,
+        rgba(10, 10, 10, 0.2) 100%
+      );
+    }
+
+    .dish-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3rem 2.5rem;
+      transform: translateY(1rem);
+      transition: transform 0.5s ease;
+    }
+
+    .dish-card:hover .dish-content {
+      transform: translateY(0);
+    }
+
+    .dish-number {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .dish-name {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .dish-description {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.5s ease 0.1s;
+    }
+
+    .dish-card:hover .dish-description {
+      opacity: 1;
+    }
+
+    .dish-price {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+
+    .dish-divider {
+      width: 30px;
+      height: 1px;
+      background: var(--gold-dark);
+      margin-bottom: 1rem;
+    }
+
+    .menu-cta {
+      text-align: center;
+      margin-top: 5rem;
+    }
+
+    /* ── Full-bleed Image Band ── */
+    .image-band {
+      height: 60vh;
+      min-height: 400px;
+      background:
+        linear-gradient(to right, rgba(10,10,10,0.6), rgba(10,10,10,0.2)),
+        url('https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 6rem;
+    }
+
+    .image-band-content {
+      max-width: 500px;
+    }
+
+    .image-band-quote {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .image-band-attribution {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── Reservation Section ── */
+    .reservation {
+      padding: 10rem 2rem;
+      text-align: center;
+    }
+
+    .reservation-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .reservation-text {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .reservation-phone {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-decoration: none;
+      margin-top: 2.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .reservation-phone:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--bg-section);
+      border-top: 1px solid rgba(201, 169, 110, 0.15);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .footer-col h3 {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .footer-col p,
+    .footer-col address {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: normal;
+      line-height: 2;
+      color: var(--text-muted);
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .footer-hours .day {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-hours .day span:first-child {
+      color: var(--text-subtle);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-hours .day span:last-child {
+      color: var(--text-muted);
+      font-family: var(--serif);
+      font-size: 0.95rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    /* ── Gold Separator ── */
+    .gold-sep {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .gold-sep span {
+      display: inline-block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .dish-card {
+        aspect-ratio: 4/3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .intro {
+        padding: 6rem 1.5rem;
+      }
+
+      .menu-section {
+        padding: 5rem 0;
+      }
+
+      .image-band {
+        padding: 0 2rem;
+        height: 50vh;
+      }
+
+      .reservation {
+        padding: 6rem 1.5rem;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 4rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-brand">Maison Aurèle</a>
+    <ul class="nav-links">
+      <li><a href="#philosophy">Notre Maison</a></li>
+      <li><a href="#menu">La Carte</a></li>
+      <li><a href="#reservation">Réserver</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <p class="hero-overline">Restaurant Gastronomique — Paris</p>
+      <h1 class="hero-title">Maison <em>Aurèle</em></h1>
+      <p class="hero-subtitle">L'art de la table, sublimé par la saison</p>
+      <div class="hero-cta">
+        <a href="#reservation" class="btn">Réserver une table</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Découvrir</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── Philosophy ── -->
+  <section class="intro" id="philosophy">
+    <div class="section-overline">
+      <span>Notre Philosophie</span>
+    </div>
+    <p class="intro-text">
+      Chez Maison Aurèle, chaque assiette est une <em>conversation</em> entre le terroir et l'instant présent. Nous cultivons l'art de transformer les plus beaux produits de saison en moments d'<em>émotion pure</em>, dans un écrin de raffinement et de simplicité.
+    </p>
+    <p class="intro-signature">— Chef Aurèle Desmont</p>
+  </section>
+
+  <!-- ── Menu Preview ── -->
+  <section class="menu-section" id="menu">
+    <div class="menu-header">
+      <div class="section-overline">
+        <span>La Carte</span>
+      </div>
+      <h2 class="menu-title">Nos Signatures</h2>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Dish 1 -->
+      <article class="dish-card">
+        <div class="dish-image" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80')"></div>
+        <div class="dish-overlay"></div>
+        <div class="dish-content">
+          <span class="dish-number">I</span>
+          <div class="dish-divider"></div>
+          <h3 class="dish-name">Homard Bleu Rôti</h3>
+          <p class="dish-description">Beurre d'agrumes, émulsion de crustacés, fenouil confit et caviar d'Aquitaine</p>
+          <span class="dish-price">€ 85</span>
+        </div>
+      </article>
+
+      <!-- Dish 2 -->
+      <article class="dish-card">
+        <div class="dish-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80')"></div>
+        <div class="dish-overlay"></div>
+        <div class="dish-content">
+          <span class="dish-number">II</span>
+          <div class="dish-divider"></div>
+          <h3 class="dish-name">Pigeon en Croûte</h3>
+          <p class="dish-description">Foie gras poêlé, jus de truffe noire du Périgord, céleri en textures</p>
+          <span class="dish-price">€ 78</span>
+        </div>
+      </article>
+
+      <!-- Dish 3 -->
+      <article class="dish-card">
+        <div class="dish-image" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80')"></div>
+        <div class="dish-overlay"></div>
+        <div class="dish-content">
+          <span class="dish-number">III</span>
+          <div class="dish-divider"></div>
+          <h3 class="dish-name">Sphère Chocolat Noir</h3>
+          <p class="dish-description">Grand cru Guanaja, crémeux praliné, éclats de fève de cacao et glace vanille Bourbon</p>
+          <span class="dish-price">€ 32</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-cta">
+      <a href="#" class="btn">Voir la carte complète</a>
+    </div>
+  </section>
+
+  <!-- ── Full-bleed Image Band ── -->
+  <section class="image-band">
+    <div class="image-band-content">
+      <p class="image-band-quote">« La cuisine, c'est l'art de transformer l'éphémère en souvenir éternel. »</p>
+      <span class="image-band-attribution">Aurèle Desmont, Chef Exécutif</span>
+    </div>
+  </section>
+
+  <!-- ── Reservation ── -->
+  <section class="reservation" id="reservation">
+    <div class="section-overline">
+      <span>Réservation</span>
+    </div>
+    <h2 class="reservation-title">Votre Table <em>vous attend</em></h2>
+    <p class="reservation-text">
+      Nous vous accueillons du mardi au samedi pour le déjeuner et le dîner. Pour toute occasion spéciale, notre équipe se tient à votre disposition.
+    </p>
+    <a href="#" class="btn btn-filled">Réserver en ligne</a>
+    <a href="tel:+33142681234" class="reservation-phone">+33 1 42 68 12 34</a>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" id="contact">
+    <div class="footer-main">
+      <div class="footer-col">
+        <h3>Adresse</h3>
+        <address>
+          12, Rue du Faubourg Saint-Honoré<br>
+          75008 Paris, France<br><br>
+          <a href="tel:+33142681234">+33 1 42 68 12 34</a><br>
+          <a href="mailto:contact@maison-aurele.fr">contact@maison-aurele.fr</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Horaires</h3>
+        <div class="footer-hours">
+          <div class="day"><span>Lun</span><span>Fermé</span></div>
+          <div class="day"><span>Mar — Ven</span><span>12h – 14h · 19h – 22h30</span></div>
+          <div class="day"><span>Sam</span><span>19h – 23h</span></div>
+          <div class="day"><span>Dim</span><span>Fermé</span></div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#">Instagram</a><br>
+          <a href="#">Facebook</a><br>
+          <a href="#">La Fourchette</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Maison Aurèle — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+
+</body>
+</html>
